@@ -5,7 +5,7 @@
 
 // Configuration
 const CONFIG = {
-    whatsappNumber: "6282289479025", 
+    whatsappNumber: "6282165355094", 
     components: {
         header: "components/header.html",
         sidebar: "components/sidebar.html",

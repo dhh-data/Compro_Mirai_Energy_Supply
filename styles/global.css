@@ -1350,3 +1350,12 @@ textarea.form-control {
 }
 .contact-grid > * { min-width: 0; }
 .contact-info-text a, .contact-info-text p { overflow-wrap: anywhere; }
+
+/* Tabel perbandingan teknologi pengeringan */
+.cmp-wrap { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 16px; background: var(--bg-primary); }
+.cmp { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.92rem; }
+.cmp th, .cmp td { padding: 1rem 1.25rem; text-align: left; border-bottom: 1px solid var(--border-color); vertical-align: top; color: var(--text-secondary); line-height: 1.5; }
+.cmp thead th { background: var(--bg-secondary); color: var(--text-heading); font-family: 'Outfit', sans-serif; font-size: 0.95rem; }
+.cmp tbody tr:last-child td, .cmp tbody tr:last-child th { border-bottom: none; }
+.cmp tbody th { color: var(--text-heading); font-weight: 600; white-space: nowrap; }
+.cmp .hl { background: var(--secondary); color: var(--primary); font-weight: 600; }
