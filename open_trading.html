@@ -1,0 +1,184 @@
+<!-- PAGE HEADER -->
+<section class="page-header-wrapper">
+    <div class="container">
+        <span class="tr-live"><i class="tr-live-dot" aria-hidden="true"></i>Live Demand Board</span>
+        <h1 class="page-header-title">Open Trading</h1>
+        <p class="tr-lead">Daftar kebutuhan pasokan biomassa dan bahan bakar alternatif PT Mirai Energy Supply yang sedang dicari. Pemasok dapat mengajukan penawaran langsung pada setiap permintaan.</p>
+        <div class="page-header-breadcrumbs">
+            <a href="?page=home">Beranda</a>
+            <span>/</span>
+            <span>Open Trading</span>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding tr-board" aria-labelledby="tr-board-title">
+    <div class="container">
+        <h2 id="tr-board-title" class="sr-only">Daftar permintaan pasokan</h2>
+
+        <!-- RINGKASAN PASAR -->
+        <div class="tr-summary" id="tr-summary" aria-live="polite"></div>
+
+        <!-- FILTER BAR -->
+        <form class="tr-filter" id="tr-filter" role="search" aria-label="Filter permintaan pasokan" onsubmit="return false">
+            <div class="tr-filter-row">
+                <div class="tr-search">
+                    <label for="tr-q" class="sr-only">Cari permintaan</label>
+                    <span class="tr-search-ico" id="tr-search-ico" aria-hidden="true"></span>
+                    <input type="search" id="tr-q" class="form-control" placeholder="Cari kode, komoditas, lokasi, atau spesifikasi" autocomplete="off">
+                </div>
+                <div class="tr-filter-field">
+                    <label for="tr-region">Wilayah</label>
+                    <select id="tr-region" class="form-control"></select>
+                </div>
+                <div class="tr-filter-field">
+                    <label for="tr-term">Titik Serah</label>
+                    <select id="tr-term" class="form-control"></select>
+                </div>
+                <div class="tr-filter-field">
+                    <label for="tr-status">Status</label>
+                    <select id="tr-status" class="form-control"></select>
+                </div>
+            </div>
+            <div class="tr-filter-row tr-filter-foot">
+                <div class="tr-chips" id="tr-chips" role="group" aria-label="Kategori komoditas"></div>
+                <button type="button" class="tr-link-btn" id="tr-reset">Atur ulang filter</button>
+            </div>
+        </form>
+
+        <div class="tr-result-bar">
+            <p id="tr-count" class="tr-count" role="status" aria-live="polite">Memuat data permintaan...</p>
+            <p id="tr-updated" class="tr-updated"></p>
+        </div>
+
+        <div id="tr-mode-note"></div>
+
+        <!-- DAFTAR DEMAND -->
+        <div class="tr-grid" id="tr-grid" aria-busy="true"></div>
+
+        <!-- PROSES -->
+        <div class="tr-process">
+            <div class="section-head" style="margin-bottom: 1.75rem;">
+                <span class="eyebrow">Alur Pengadaan</span>
+                <h2 style="font-size: 1.9rem;">Dari Penawaran hingga Kontrak</h2>
+            </div>
+            <ol class="steps">
+                <li>Pilih permintaan yang sesuai dengan kapasitas dan spesifikasi produk Anda.</li>
+                <li>Kirim penawaran beserta hasil analisis (COA) melalui WhatsApp resmi MES.</li>
+                <li>Tim MES meninjau penawaran dan meminta sampel untuk verifikasi laboratorium.</li>
+                <li>Negosiasi harga, jadwal pengiriman, dan penandatanganan kontrak pasokan.</li>
+            </ol>
+            <p class="note-box" style="margin-top: 1.5rem;">
+                Harga pada daftar bersifat indikatif dan dapat berubah mengikuti hasil verifikasi sampel serta kesepakatan kontrak. Spesifikasi yang tercantum adalah batas minimum atau maksimum yang disyaratkan pembeli akhir.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 0 0 4rem 0;">
+    <div class="container text-center" style="max-width: 800px;">
+        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.6rem; margin-bottom: 0.75rem;">Memiliki Komoditas yang Belum Terdaftar?</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 1.75rem; font-size: 0.95rem; line-height: 1.6;">
+            Hubungi tim kami untuk menawarkan biomassa atau bahan bakar alternatif di luar daftar permintaan aktif.
+        </p>
+        <a href="?page=contact" class="btn btn-secondary">Hubungi Tim Pengadaan</a>
+    </div>
+</section>
+
+<!-- MODAL: AJUKAN PENAWARAN PASOKAN -->
+<div class="tr-modal" id="tr-offer-modal" hidden>
+    <div class="tr-modal-panel" role="dialog" aria-modal="true" aria-labelledby="tr-offer-title" tabindex="-1">
+        <div class="tr-modal-head">
+            <div>
+                <p class="tr-modal-eyebrow">Penawaran Pasokan</p>
+                <h3 id="tr-offer-title">Ajukan Penawaran</h3>
+            </div>
+            <button type="button" class="tr-icon-btn" data-modal-close aria-label="Tutup formulir"></button>
+        </div>
+
+        <div class="tr-modal-body">
+            <div class="tr-offer-summary" id="tr-offer-summary"></div>
+
+            <form id="tr-offer-form" class="tr-form" novalidate>
+                <fieldset class="tr-fieldset">
+                    <legend>Data Pemasok</legend>
+                    <div class="tr-form-grid">
+                        <div class="form-group tr-span-2">
+                            <label for="of-company">Nama Perusahaan / Pemasok</label>
+                            <input type="text" id="of-company" class="form-control" autocomplete="organization" maxlength="120" required>
+                            <p class="tr-field-error" id="of-company-err" role="alert"></p>
+                        </div>
+                        <div class="form-group tr-span-2">
+                            <label for="of-location">Lokasi Gudang / Sumber</label>
+                            <input type="text" id="of-location" class="form-control" placeholder="Kota/kabupaten, provinsi" maxlength="160" required>
+                            <p class="tr-field-error" id="of-location-err" role="alert"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="of-capacity">Kapasitas Suplai</label>
+                            <div class="tr-affix"><input type="number" id="of-capacity" class="form-control tr-num" inputmode="decimal" min="0" step="any" required><span>Ton/Bulan</span></div>
+                            <p class="tr-field-error" id="of-capacity-err" role="alert"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="of-wa">Nomor WhatsApp</label>
+                            <input type="tel" id="of-wa" class="form-control tr-num" inputmode="tel" placeholder="08xx atau +62 8xx" autocomplete="tel" required>
+                            <p class="tr-field-error" id="of-wa-err" role="alert"></p>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="tr-fieldset">
+                    <legend>Spesifikasi Aktual (COA)</legend>
+                    <div class="tr-form-grid tr-form-grid-3">
+                        <div class="form-group">
+                            <label for="of-cv">Nilai Kalor</label>
+                            <div class="tr-affix"><input type="number" id="of-cv" class="form-control tr-num" inputmode="decimal" min="0" step="any" required><span>kcal/kg</span></div>
+                            <p class="tr-field-error" id="of-cv-err" role="alert"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="of-moisture">Kadar Air</label>
+                            <div class="tr-affix"><input type="number" id="of-moisture" class="form-control tr-num" inputmode="decimal" min="0" max="100" step="any" required><span>%</span></div>
+                            <p class="tr-field-error" id="of-moisture-err" role="alert"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="of-ash">Kadar Abu <span class="tr-opt">(opsional)</span></label>
+                            <div class="tr-affix"><input type="number" id="of-ash" class="form-control tr-num" inputmode="decimal" min="0" max="100" step="any"><span>%</span></div>
+                            <p class="tr-field-error" id="of-ash-err" role="alert"></p>
+                        </div>
+                    </div>
+                    <ul class="tr-speccheck" id="tr-speccheck" aria-live="polite"></ul>
+                </fieldset>
+
+                <fieldset class="tr-fieldset">
+                    <legend>Harga &amp; Catatan</legend>
+                    <div class="tr-form-grid">
+                        <div class="form-group">
+                            <label for="of-price">Harga Penawaran</label>
+                            <div class="tr-affix"><span class="tr-prefix">Rp</span><input type="number" id="of-price" class="form-control tr-num" inputmode="decimal" min="0" step="any" required></div>
+                            <p class="tr-field-error" id="of-price-err" role="alert"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="of-price-unit">Satuan Harga</label>
+                            <select id="of-price-unit" class="form-control">
+                                <option value="Rp/kg">Rp per kg</option>
+                                <option value="Rp/Ton">Rp per Ton</option>
+                            </select>
+                        </div>
+                        <div class="form-group tr-span-2">
+                            <label for="of-note">Catatan <span class="tr-opt">(opsional)</span></label>
+                            <textarea id="of-note" class="form-control" rows="3" maxlength="400" placeholder="Jadwal ketersediaan, metode pengiriman, atau tautan COA"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="tr-modal-foot">
+                    <p class="tr-foot-note" id="tr-offer-foot">Penawaran dikirim ke WhatsApp resmi MES.</p>
+                    <div class="tr-foot-actions">
+                        <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                        <button type="submit" class="btn btn-secondary" id="tr-offer-submit">Kirim via WhatsApp</button>
+                    </div>
+                </div>
+                <p class="tr-sent" id="tr-offer-sent" hidden></p>
+            </form>
+        </div>
+    </div>
+</div>

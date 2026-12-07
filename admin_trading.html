@@ -1,0 +1,227 @@
+<!-- PAGE HEADER -->
+<section class="page-header-wrapper">
+    <div class="container">
+        <h1 class="page-header-title">Portal Admin Open Trading</h1>
+        <div class="page-header-breadcrumbs">
+            <a href="?page=home">Beranda</a>
+            <span>/</span>
+            <a href="?page=open_trading">Open Trading</a>
+            <span>/</span>
+            <span>Admin</span>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding tr-admin">
+    <div class="container">
+
+        <!-- LOGIN -->
+        <div class="tr-login" id="ad-login" hidden>
+            <div class="form-container tr-login-card">
+                <span class="tr-login-ico" id="ad-login-ico" aria-hidden="true"></span>
+                <h2 style="font-size: 1.5rem; margin-bottom: 0.35rem;">Masuk Admin MES</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">Khusus pengelola PT Mirai Energy Supply.</p>
+                <div id="ad-login-mode"></div>
+                <form id="ad-login-form" class="tr-form" novalidate>
+                    <div class="form-group">
+                        <label for="ad-user" id="ad-user-label">Username</label>
+                        <input type="text" id="ad-user" class="form-control" autocomplete="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ad-pass">Kata Sandi</label>
+                        <input type="password" id="ad-pass" class="form-control" autocomplete="current-password" required>
+                    </div>
+                    <p class="tr-field-error tr-form-error" id="ad-login-err" role="alert"></p>
+                    <button type="submit" class="btn btn-secondary" id="ad-login-btn" style="width: 100%;">Masuk</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="ad-app" hidden>
+            <div class="tr-admin-bar">
+                <div>
+                    <h2 style="font-size: 1.6rem; margin-bottom: 0.15rem;">Manajemen Permintaan Pasokan</h2>
+                    <p class="tr-admin-meta" id="ad-meta"></p>
+                </div>
+                <div class="tr-admin-bar-actions">
+                    <button type="button" class="btn btn-secondary" id="ad-add"></button>
+                    <button type="button" class="btn btn-outline" id="ad-logout"></button>
+                </div>
+            </div>
+
+            <div id="ad-mode-note"></div>
+            <div class="tr-summary" id="ad-stats"></div>
+
+            <div class="tr-admin-tools">
+                <div class="tr-search">
+                    <label for="ad-q" class="sr-only">Cari permintaan</label>
+                    <span class="tr-search-ico" id="ad-search-ico" aria-hidden="true"></span>
+                    <input type="search" id="ad-q" class="form-control" placeholder="Cari kode atau komoditas" autocomplete="off">
+                </div>
+                <div class="tr-chips" id="ad-tabs" role="group" aria-label="Filter status"></div>
+            </div>
+
+            <div class="tr-table-wrap">
+                <table class="tr-table" id="ad-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Kode</th>
+                            <th scope="col">Komoditas &amp; Volume</th>
+                            <th scope="col">Spesifikasi</th>
+                            <th scope="col">Tujuan Kirim</th>
+                            <th scope="col">Tenggat</th>
+                            <th scope="col">Status</th>
+                            <th scope="col" class="tr-th-actions">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ad-rows"></tbody>
+                </table>
+            </div>
+            <p class="tr-count" id="ad-count" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+</section>
+
+<!-- MODAL: FORM DEMAND -->
+<div class="tr-modal" id="ad-form-modal" hidden>
+    <div class="tr-modal-panel" role="dialog" aria-modal="true" aria-labelledby="ad-form-title" tabindex="-1">
+        <div class="tr-modal-head">
+            <div>
+                <p class="tr-modal-eyebrow" id="ad-form-code">Demand Baru</p>
+                <h3 id="ad-form-title">Tambah Permintaan</h3>
+            </div>
+            <button type="button" class="tr-icon-btn" data-modal-close aria-label="Tutup formulir"></button>
+        </div>
+        <div class="tr-modal-body">
+            <form id="ad-form" class="tr-form" novalidate>
+                <fieldset class="tr-fieldset">
+                    <legend>Komoditas &amp; Volume</legend>
+                    <div class="tr-form-grid">
+                        <div class="form-group tr-span-2">
+                            <label for="df-name">Nama Komoditas</label>
+                            <input type="text" id="df-name" class="form-control" maxlength="120" placeholder="Contoh: Wood Pellet Industri" required>
+                            <p class="tr-field-error" id="df-name-err" role="alert"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="df-category">Kategori</label>
+                            <select id="df-category" class="form-control" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="df-status">Status</label>
+                            <select id="df-status" class="form-control" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="df-volume">Volume Target</label>
+                            <input type="number" id="df-volume" class="form-control tr-num" inputmode="decimal" min="0" step="any" required>
+                            <p class="tr-field-error" id="df-volume-err" role="alert"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="df-unit">Satuan</label>
+                            <select id="df-unit" class="form-control" required></select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="tr-fieldset">
+                    <legend>Spesifikasi Teknis Wajib</legend>
+                    <div class="tr-form-grid tr-form-grid-3">
+                        <div class="form-group">
+                            <label for="df-cv">Min. Nilai Kalor</label>
+                            <div class="tr-affix"><input type="number" id="df-cv" class="form-control tr-num" inputmode="numeric" min="0" step="1" required><span>kcal/kg</span></div>
+                            <p class="tr-field-error" id="df-cv-err" role="alert"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="df-moisture">Maks. Kadar Air</label>
+                            <div class="tr-affix"><input type="number" id="df-moisture" class="form-control tr-num" inputmode="decimal" min="0" step="any" required><span>%</span></div>
+                            <p class="tr-field-error" id="df-moisture-err" role="alert"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="df-ash">Maks. Kadar Abu</label>
+                            <div class="tr-affix"><input type="number" id="df-ash" class="form-control tr-num" inputmode="decimal" min="0" step="any" required><span>%</span></div>
+                            <p class="tr-field-error" id="df-ash-err" role="alert"></p>
+                        </div>
+                        <div class="form-group tr-span-3">
+                            <label for="df-size">Ukuran / Bentuk (Mesh / Diameter)</label>
+                            <input type="text" id="df-size" class="form-control" maxlength="120" placeholder="Contoh: Pelet diameter 8 mm, panjang 10-30 mm" required>
+                            <p class="tr-field-error" id="df-size-err" role="alert"></p>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="tr-fieldset">
+                    <legend>Pengiriman, Harga &amp; Tenggat</legend>
+                    <div class="tr-form-grid">
+                        <div class="form-group">
+                            <label for="df-term">Titik Serah</label>
+                            <select id="df-term" class="form-control" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="df-region">Wilayah</label>
+                            <input type="text" id="df-region" class="form-control" list="df-region-list" maxlength="60" placeholder="Contoh: Jawa Barat" required>
+                            <datalist id="df-region-list"></datalist>
+                            <p class="tr-field-error" id="df-region-err" role="alert"></p>
+                        </div>
+                        <div class="form-group tr-span-2">
+                            <label for="df-location">Lokasi Tujuan Kirim</label>
+                            <input type="text" id="df-location" class="form-control" maxlength="160" placeholder="Contoh: Pabrik pengguna, Kawasan Industri Cikarang" required>
+                            <p class="tr-field-error" id="df-location-err" role="alert"></p>
+                        </div>
+                        <div class="form-group tr-span-2">
+                            <label for="df-payment">Skema Pembayaran</label>
+                            <input type="text" id="df-payment" class="form-control" maxlength="160" placeholder="Contoh: Transfer, 14 hari setelah barang diterima dan lolos QC" required>
+                            <p class="tr-field-error" id="df-payment-err" role="alert"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="df-price">Harga Indikatif <span class="tr-opt">(opsional)</span></label>
+                            <div class="tr-affix"><span class="tr-prefix">Rp</span><input type="number" id="df-price" class="form-control tr-num" inputmode="decimal" min="0" step="any"></div>
+                            <p class="tr-field-error" id="df-price-err" role="alert"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="df-price-unit">Satuan Harga</label>
+                            <select id="df-price-unit" class="form-control"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="df-closing">Tenggat Penawaran</label>
+                            <input type="date" id="df-closing" class="form-control tr-num" required>
+                            <p class="tr-field-error" id="df-closing-err" role="alert"></p>
+                        </div>
+                        <div class="form-group tr-span-2">
+                            <label for="df-notes">Catatan Publik <span class="tr-opt">(opsional)</span></label>
+                            <textarea id="df-notes" class="form-control" rows="2" maxlength="300" placeholder="Contoh: Basis analisis GAR, wajib melampirkan COA"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <p class="tr-field-error tr-form-error" id="df-form-err" role="alert"></p>
+                <div class="tr-modal-foot">
+                    <p class="tr-foot-note">Perubahan langsung tampil di halaman Open Trading.</p>
+                    <div class="tr-foot-actions">
+                        <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                        <button type="submit" class="btn btn-secondary" id="ad-form-submit">Simpan</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: KONFIRMASI HAPUS -->
+<div class="tr-modal tr-modal-sm" id="ad-confirm-modal" hidden>
+    <div class="tr-modal-panel" role="alertdialog" aria-modal="true" aria-labelledby="ad-confirm-title" aria-describedby="ad-confirm-text" tabindex="-1">
+        <div class="tr-modal-head">
+            <h3 id="ad-confirm-title">Hapus Permintaan</h3>
+            <button type="button" class="tr-icon-btn" data-modal-close aria-label="Tutup"></button>
+        </div>
+        <div class="tr-modal-body">
+            <p id="ad-confirm-text" style="color: var(--text-secondary);"></p>
+            <div class="tr-modal-foot">
+                <span></span>
+                <div class="tr-foot-actions">
+                    <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                    <button type="button" class="btn tr-btn-danger" id="ad-confirm-ok">Hapus Permanen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

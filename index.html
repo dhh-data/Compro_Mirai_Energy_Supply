@@ -25,6 +25,10 @@
     <!-- Container Footer (Ditarik secara asinkron via JS) -->
     <div id="footer-root"></div>
 
+    <!-- Modul Open Trading (konfigurasi harus dimuat sebelum trading.js; main.js terakhir) -->
+    <script src="utils/trading-config.js" defer></script>
+    <script src="utils/trading.js" defer></script>
+
     <!-- JavaScript Router & Logika SPA -->
     <script src="utils/main.js" defer></script>
 </body>
