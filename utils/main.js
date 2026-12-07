@@ -20,6 +20,8 @@ const CONFIG = {
         "detail_produk_2": { file: "pages/detail_produk_2.html", title: "Wood Pellet | PT Mirai Energy Supply" },
         "service": { file: "pages/service.html", title: "Layanan & Jasa Pengeringan Biomassa | PT Mirai Energy Supply" },
         "flamex": { file: "pages/flamex.html", title: "FLAMEX V1 - Kompor Biomassa Otomatis | PT Mirai Energy Supply" },
+        "open_trading": { file: "pages/open_trading.html", title: "Open Trading - Live Demand Board | PT Mirai Energy Supply" },
+        "admin_trading": { file: "pages/admin_trading.html", title: "Portal Admin Open Trading | PT Mirai Energy Supply" },
         "partnership": { file: "pages/partnership.html", title: "Mitra & Klien | PT Mirai Energy Supply" },
         "contact": { file: "pages/contact.html", title: "Hubungi Kami | PT Mirai Energy Supply" }
     },
@@ -270,6 +272,11 @@ async function router() {
 
     AppState.currentRoute = routeKey;
 
+    // Modul Open Trading: lepas listener/timer halaman sebelumnya
+    if (window.MESTrading && typeof window.MESTrading.unmount === "function") {
+        window.MESTrading.unmount();
+    }
+
     const contentRoot = document.getElementById("content-root");
     if (!contentRoot) return;
 
@@ -306,6 +313,11 @@ async function router() {
         // Fetch page HTML
         const html = await fetchHtml(route.file);
         contentRoot.innerHTML = html;
+
+        // Modul Open Trading: aktifkan logika halaman (script di fragment HTML tidak dieksekusi oleh innerHTML)
+        if (window.MESTrading && typeof window.MESTrading.mount === "function") {
+            window.MESTrading.mount(routeKey);
+        }
 
         // Highlight active navbar items
         updateActiveNavigation();
